@@ -17,7 +17,6 @@ def actualizar_stock_producto(sender, instance, created, **kwargs):
     producto = instance.producto
 
     with transaction.atomic():
-        # Bloquear el producto para evitar race conditions
         producto = Producto.objects.select_for_update().get(pk=producto.pk)
 
         stock_anterior = producto.stock_actual
@@ -36,12 +35,9 @@ def actualizar_stock_producto(sender, instance, created, **kwargs):
         else:
             raise ValueError(f"Tipo de movimiento inválido: {instance.tipo}")
 
-        # Actualizar stock del producto
         producto.stock_actual = stock_resultante
         producto.save(update_fields=['stock_actual', 'fecha_actualizacion'])
 
-        # Actualizar el movimiento con stock_anterior y stock_resultante calculados
-        # Usar update() para evitar recursión del signal
         MovimientoStock.objects.filter(pk=instance.pk).update(
             stock_anterior=stock_anterior,
             stock_resultante=stock_resultante

@@ -17,5 +17,4 @@ def crear_asistencia_al_confirmar_turno(sender, instance, created, **kwargs):
             defaults={'presente': False}
         )
     elif instance.estado == EstadoTurno.CANCELADO:
-        # Si el turno se cancela, eliminar la asistencia si existe
         AsistenciaPaciente.objects.filter(turno=instance).delete()

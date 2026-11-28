@@ -3,6 +3,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm
 from django.db.models import Q
 from django.utils import timezone
+from django.core.files.images import get_image_dimensions
 from pacientes.models import (
     Paciente, ObraSocial, Sala, AreaInterdisciplinaria, 
     DiagnosticoArea, SeguimientoTrimestral
@@ -18,6 +19,8 @@ from tratamientos.models import (
 )
 from servicios.models import Servicio
 from turnos.models import Turno, EstadoTurno
+
+import bleach
 
 
 class PacienteForm(forms.ModelForm):
@@ -211,6 +214,47 @@ class PacienteForm(forms.ModelForm):
                 self.add_error('fecha_vencimiento_cud', "La fecha de vencimiento del CUD no puede ser una fecha pasada.")
 
         return cleaned_data
+
+    def clean_foto(self):
+        foto = self.cleaned_data.get('foto')
+        if foto:
+            # Validar tamaño (máx 5 MB)
+            max_size = 5 * 1024 * 1024
+            if foto.size > max_size:
+                raise forms.ValidationError("La foto supera el tamaño máximo permitido de 5 MB.")
+            
+# Validar MIME real usando Pillow
+            try:
+                from PIL import Image
+                img = Image.open(foto)
+                img.verify()
+                foto.seek(0)
+                allowed_formats = ['JPEG', 'PNG', 'GIF', 'WEBP']
+                if img.format not in allowed_formats:
+                    raise forms.ValidationError("Formato de imagen no permitido. Use JPEG, PNG, GIF o WEBP.")
+            except ImportError:
+                pass  # Pillow no instalado, saltar validación MIME
+            except Exception:
+                raise forms.ValidationError("Archivo de imagen inválido o corrupto.")
+        return foto
+
+    def clean_descripcion(self):
+        descripcion = self.cleaned_data.get('descripcion')
+        if descripcion:
+            return bleach.clean(descripcion, tags=[], attributes={}, strip=True)
+        return descripcion
+
+    def clean_observaciones(self):
+        observaciones = self.cleaned_data.get('observaciones')
+        if observaciones:
+            return bleach.clean(observaciones, tags=[], attributes={}, strip=True)
+        return observaciones
+
+    def clean_historia_clinica(self):
+        historia = self.cleaned_data.get('historia_clinica')
+        if historia:
+            return bleach.clean(historia, tags=[], attributes={}, strip=True)
+        return historia
 
     def save(self, commit=True):
         paciente = super().save(commit=False)
@@ -444,6 +488,29 @@ class EmpleadoForm(forms.ModelForm):
                 self.add_error('matricula', "Ya existe un empleado con esta matrícula.")
 
         return cleaned_data
+
+    def clean_foto(self):
+        foto = self.cleaned_data.get('foto')
+        if foto:
+            # Validar tamaño (máx 5 MB)
+            max_size = 5 * 1024 * 1024
+            if foto.size > max_size:
+                raise forms.ValidationError("La foto supera el tamaño máximo permitido de 5 MB.")
+            
+            # Validar MIME real usando Pillow
+            try:
+                from PIL import Image
+                img = Image.open(foto)
+                img.verify()
+                foto.seek(0)
+                allowed_formats = ['JPEG', 'PNG', 'GIF', 'WEBP']
+                if img.format not in allowed_formats:
+                    raise forms.ValidationError("Formato de imagen no permitido. Use JPEG, PNG, GIF o WEBP.")
+            except ImportError:
+                pass  # Pillow no instalado, saltar validación MIME
+            except Exception:
+                raise forms.ValidationError("Archivo de imagen inválido o corrupto.")
+        return foto
 
     def save(self, commit=True):
         empleado = super().save(commit=False)
@@ -719,6 +786,18 @@ class DocumentoForm(forms.ModelForm):
             self.add_error('fecha_vencimiento', "La fecha de vencimiento debe ser posterior a la fecha del documento.")
         
         return cleaned_data
+
+    def clean_descripcion(self):
+        descripcion = self.cleaned_data.get('descripcion')
+        if descripcion:
+            return bleach.clean(descripcion, tags=[], attributes={}, strip=True)
+        return descripcion
+
+    def clean_nombre(self):
+        nombre = self.cleaned_data.get('nombre')
+        if nombre:
+            return bleach.clean(nombre, tags=[], attributes={}, strip=True)
+        return nombre
 
 
 class ProveedorForm(forms.ModelForm):

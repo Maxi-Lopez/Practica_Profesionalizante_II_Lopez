@@ -7,7 +7,6 @@ from empleados.models import Empleado
 
 Usuario = get_user_model()
 
-# Roles que requieren área (profesionales de salud)
 ROLES_PROFESIONALES = {
     RolUsuario.PSICOLOGO,
     RolUsuario.MEDICO,
@@ -62,7 +61,6 @@ class UsuarioAdminForm(forms.ModelForm):
         self.fields['area'].empty_label = "— Sin área —"
         self.fields['rol'].choices = RolUsuario.choices
         
-        # Empleado field: solo empleados activos sin usuario asignado (o el actual)
         if self.instance and self.instance.pk and hasattr(self.instance, 'empleado') and self.instance.empleado:
             self.fields['empleado'] = forms.ModelChoiceField(
                 queryset=Empleado.objects.filter(activo=True).filter(
@@ -82,13 +80,11 @@ class UsuarioAdminForm(forms.ModelForm):
         
         is_editing = self.instance and self.instance.pk
         if is_editing:
-            # En edición: password1/password2 opcionales, mostrar checkbox
             self.fields['password1'].required = False
             self.fields['password2'].required = False
             self.fields['password1'].help_text = "Deje en blanco para no cambiar la contraseña."
             self.fields['password2'].help_text = "Deje en blanco para no cambiar la contraseña."
         else:
-            # En creación: ocultar checkbox, passwords obligatorios
             self.fields.pop('cambiar_password', None)
 
     def clean_username(self):
@@ -116,19 +112,15 @@ class UsuarioAdminForm(forms.ModelForm):
         area = cleaned_data.get('area')
         is_editing = self.instance and self.instance.pk
 
-        # Validar que los roles profesionales tengan área asignada
         if rol in ROLES_PROFESIONALES and not area:
             self.add_error('area', "Este rol profesional requiere un área asignada.")
 
-        # Validar que roles administrativos no tengan área (opcional)
         if rol in {RolUsuario.ADMIN, RolUsuario.RECEPCIONISTA} and area:
             pass
 
-        # En edición, validar contraseña solo si se marcó el checkbox
         if is_editing:
             cambiar_password = cleaned_data.get('cambiar_password')
             if cambiar_password:
-                # Re-validar password1 y password2 desde POST data ya que no están en fields
                 password1 = self.data.get('password1')
                 password2 = self.data.get('password2')
                 if not password1 or not password2:
@@ -138,7 +130,6 @@ class UsuarioAdminForm(forms.ModelForm):
                 elif len(password1) < 8:
                     self.add_error('cambiar_password', "La contraseña debe tener al menos 8 caracteres.")
                 else:
-                    # Guardar la password validada en cleaned_data para save()
                     cleaned_data['password1'] = password1
             else:
                 cleaned_data['password1'] = None
@@ -152,16 +143,13 @@ class UsuarioAdminForm(forms.ModelForm):
             user.set_password(password)
         if commit:
             user.save()
-            # Vincular empleado si se seleccionó
             empleado = self.cleaned_data.get('empleado')
             if empleado:
-                # Desvincular usuario anterior si existe
                 if empleado.usuario and empleado.usuario != user:
                     empleado.usuario = None
                     empleado.save(update_fields=['usuario'])
                 empleado.usuario = user
                 empleado.save(update_fields=['usuario'])
-            # Si se deseleccionó el empleado, desvincular
             elif self.instance.pk and hasattr(self.instance, 'empleado') and self.instance.empleado:
                 emp = self.instance.empleado
                 emp.usuario = None

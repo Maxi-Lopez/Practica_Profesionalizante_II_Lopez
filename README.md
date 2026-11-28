@@ -62,6 +62,8 @@ uv sync
 # 3. Configurar entorno
 cp .env.example .env
 # Editar .env con tus valores (SECRET_KEY, DATABASE_URL, etc.)
+# Generar SECRET_KEY segura:
+# python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 
 # 4. Base de datos y superusuario
 uv run python manage.py migrate

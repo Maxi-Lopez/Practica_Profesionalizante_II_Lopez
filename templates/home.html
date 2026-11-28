@@ -4,62 +4,85 @@
 {% block title %}Inicio - Centro de Día Proyectar{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto">
+<div class="max-w-7xl mx-auto space-y-10 bg-gray-50 text-gray-900">
     <!-- Hero Section -->
-    <div class="bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl p-8 md:p-12 text-white mb-10">
-        <div class="max-w-3xl">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Centro de Día Proyectar</h1>
-            <p class="text-xl md:text-2xl mb-6 opacity-90">Salud, inclusión y acompañamiento terapéutico para personas con discapacidad</p>
-            <div class="flex flex-wrap gap-4 justify-center">
-                {% if user.is_authenticated %}
-                    {% if user.is_superuser or user.rol == 'admin' or user.rol == 'recepcionista' or user.rol == 'orientador' %}
-                    <a href="{% url 'pacientes_list' %}" class="bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors">
-                        Ir a Concurrentes
-                    </a>
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-600 to-primary-800 px-6 py-8 text-white shadow-sm md:px-12 md:py-10">
+        <div class="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-primary-400/20 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+            <div class="max-w-2xl text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary-50 ring-1 ring-inset ring-white/20">
+                    Salud e inclusión
+                </span>
+                <h1 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Centro de Día Proyectar</h1>
+                <p class="mt-4 text-base text-primary-50/90 md:text-xl">Salud, inclusión y acompañamiento terapéutico para personas con discapacidad</p>
+                <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+                    {% if user.is_authenticated %}
+                        {% if user.is_superuser or user.rol == 'admin' or user.rol == 'recepcionista' or user.rol == 'orientador' %}
+                        <a href="{% url 'pacientes_list' %}" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50 sm:w-auto">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            Ir a Concurrentes
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'turnos_list' %}" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/60 bg-transparent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Ver Turnos
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50 sm:w-auto">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                            </svg>
+                            Iniciar Sesión
+                        </a>
                     {% endif %}
-                    <a href="{% url 'turnos_list' %}" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-800 transition-colors">
-                        Ver Turnos
-                    </a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors">
-                        Iniciar Sesión
-                    </a>
-                {% endif %}
+                </div>
+            </div>
+
+            <div class="order-first justify-self-center lg:order-last lg:justify-self-end">
+                <div class="rounded-3xl bg-white p-3 shadow-2xl ring-1 ring-white/20">
+                    <img src="{% static 'img/logo_home.jpg' %}" alt="Centro de Día Proyectar" class="h-32 w-32 rounded-2xl object-contain md:h-40 md:w-40">
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- Features Section (Solo para NO autenticados) -->
     {% if not user.is_authenticated %}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
-                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg md:p-7">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-2">Gestión de Concurrentes</h3>
-            <p class="text-gray-600">Historial clínico, diagnósticos, responsables y obra social integrados en un solo lugar.</p>
+            <h3 class="text-lg font-semibold text-gray-900">Gestión de Concurrentes</h3>
+            <p class="mt-2 text-sm text-gray-600">Historial clínico, diagnósticos, responsables y obra social integrados en un solo lugar.</p>
         </div>
-        
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mb-4">
-                <svg class="w-6 h-6 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+        <div class="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg md:p-7">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-2">Agenda de Turnos</h3>
-            <p class="text-gray-600">Programación inteligente con validación de disponibilidad profesional y recordatorios automáticos.</p>
+            <h3 class="text-lg font-semibold text-gray-900">Agenda de Turnos</h3>
+            <p class="mt-2 text-sm text-gray-600">Programación inteligente con validación de disponibilidad profesional y recordatorios automáticos.</p>
         </div>
-        
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+        <div class="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg md:p-7">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-2">Planes de Tratamiento</h3>
-            <p class="text-gray-600">Objetivos, actividades, evoluciones semanales y seguimiento multidisciplinario completo.</p>
+            <h3 class="text-lg font-semibold text-gray-900">Planes de Tratamiento</h3>
+            <p class="mt-2 text-sm text-gray-600">Objetivos, actividades, evoluciones semanales y seguimiento multidisciplinario completo.</p>
         </div>
     </div>
     {% endif %}
@@ -69,98 +92,140 @@
         <!-- BLOQUE ADMIN / ORIENTADOR / RECEPCIONISTA  -->
         <!-- ========================================== -->
         {% if user.is_superuser or user.rol == 'admin' or user.rol == 'orientador' or user.rol == 'recepcionista' %}
-            
-            <!-- Stats Section (Admin) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                <a href="{% url 'pacientes_list' %}" class="block hover:shadow-md transition-shadow cursor-pointer">
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                        <p class="text-sm text-gray-500">Total Concurrentes</p>
-                        <p class="text-3xl font-bold text-primary-600 mt-1">{% if pacientes_count %}{{ pacientes_count }}{% else %}—{% endif %}</p>
+            <div class="space-y-10">
+                <!-- Stats Section (Admin) -->
+                <section>
+                    <div class="mb-4 flex items-center justify-between">
+                        <h2 class="text-lg font-semibold text-gray-900">Resumen general</h2>
                     </div>
-                </a>
-                <a href="{% url 'turnos_list' %}" class="block hover:shadow-md transition-shadow cursor-pointer">
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                        <p class="text-sm text-gray-500">Turnos Hoy</p>
-                        <p class="text-3xl font-bold text-accent-600 mt-1">{% if turnos_hoy_count %}{{ turnos_hoy_count }}{% else %}—{% endif %}</p>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <a href="{% url 'pacientes_list' %}" class="group block cursor-pointer">
+                            <div class="h-full rounded-2xl bg-blue-50 p-6 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="text-sm font-medium text-gray-500">Total Concurrentes</p>
+                                    <span class="flex-shrink-0 text-blue-600">
+                                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-gray-900">{% if pacientes_count %}{{ pacientes_count }}{% else %}—{% endif %}</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'turnos_list' %}" class="group block cursor-pointer">
+                            <div class="h-full rounded-2xl bg-orange-50 p-6 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="text-sm font-medium text-gray-500">Turnos Hoy</p>
+                                    <span class="flex-shrink-0 text-orange-500">
+                                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-gray-900">{% if turnos_hoy_count %}{{ turnos_hoy_count }}{% else %}—{% endif %}</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'planes_list' %}" class="group block cursor-pointer">
+                            <div class="h-full rounded-2xl bg-green-50 p-6 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="text-sm font-medium text-gray-500">Tratamientos Activos</p>
+                                    <span class="flex-shrink-0 text-green-600">
+                                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-gray-900">{% if tratamientos_count %}{{ tratamientos_count }}{% else %}—{% endif %}</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'empleados_list' %}" class="group block cursor-pointer">
+                            <div class="h-full rounded-2xl bg-gray-100 p-6 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="text-sm font-medium text-gray-500">Empleados</p>
+                                    <span class="flex-shrink-0 text-gray-600">
+                                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-gray-900">{% if empleados_count %}{{ empleados_count }}{% else %}—{% endif %}</p>
+                            </div>
+                        </a>
                     </div>
-                </a>
-                <a href="{% url 'planes_list' %}" class="block hover:shadow-md transition-shadow cursor-pointer">
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                        <p class="text-sm text-gray-500">Tratamientos Activos</p>
-                        <p class="text-3xl font-bold text-green-600 mt-1">{% if tratamientos_count %}{{ tratamientos_count }}{% else %}—{% endif %}</p>
-                    </div>
-                </a>
-                <a href="{% url 'empleados_list' %}" class="block hover:shadow-md transition-shadow cursor-pointer">
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                        <p class="text-sm text-gray-500">Empleados</p>
-                        <p class="text-3xl font-bold text-gray-700 mt-1">{% if empleados_count %}{{ empleados_count }}{% else %}—{% endif %}</p>
-                    </div>
-                </a>
-            </div>
+                </section>
 
-            <!-- CUD Alert Banner -->
-            {% if cud_por_vencer > 0 or cud_vencidos > 0 %}
-            <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-xl p-6 mb-6 text-white shadow-lg">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-8 h-8 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 9a.75.75 0 00-1.5 0v2.25H9a.75.75 0 000 1.5h2.25V15a.75.75 0 001.5 0v-2.25H15a.75.75 0 000-1.5H12.75V9z" clip-rule="evenodd" />
-                        </svg>
-                        <div>
-                            <p class="text-lg font-semibold">Atención: Vencimientos de CUD</p>
-                            <p class="text-amber-100 text-sm">
-                                {% if cud_vencidos > 0 %}{{ cud_vencidos }} concurrente{{ cud_vencidos|pluralize }} con CUD vencido{% if cud_por_vencer > 0 %} y {% endif %}{% endif %}
-                                {% if cud_por_vencer > 0 %}{{ cud_por_vencer }} concurrente{{ cud_por_vencer|pluralize }} por vencer en 30 días{% endif %}.
-                            </p>
+                <!-- CUD Alert Banner -->
+                {% if cud_por_vencer > 0 or cud_vencidos > 0 %}
+                <div class="rounded-xl border-l-4 border-amber-500 bg-white p-5 shadow-sm md:p-6">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-start gap-4">
+                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center text-amber-500">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="text-base font-semibold text-gray-900">Atención: Vencimientos de CUD</p>
+                                <p class="mt-1 text-sm text-gray-600">
+                                    {% if cud_vencidos > 0 %}{{ cud_vencidos }} concurrente{{ cud_vencidos|pluralize }} con CUD vencido{% if cud_por_vencer > 0 %} y {% endif %}{% endif %}
+                                    {% if cud_por_vencer > 0 %}{{ cud_por_vencer }} concurrente{{ cud_por_vencer|pluralize }} por vencer en 30 días{% endif %}.
+                                </p>
+                            </div>
                         </div>
+                        <a href="{% url 'pacientes_list' %}?cud_alerta=1" class="inline-flex flex-shrink-0 items-center justify-center gap-1 whitespace-nowrap text-sm font-semibold text-amber-600 transition-colors hover:text-amber-700">
+                            Ver listado
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
                     </div>
-                    <a href="{% url 'pacientes_list' %}?cud_alerta=1" class="flex-shrink-0 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap">
-                        Ver listado
-                    </a>
                 </div>
-            </div>
-            {% endif %}
+                {% endif %}
 
-            <!-- Quick Actions (Admin) -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100">
-                <div class="p-6 border-b border-gray-100">
-                    <h2 class="text-xl font-semibold text-gray-900">Accesos Rápidos</h2>
-                </div>
-                <div class="p-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <a href="{% url 'pacientes_list' %}" class="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors text-center">
-                            <svg class="w-10 h-10 mx-auto text-primary-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <!-- Quick Actions (Admin) -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <a href="{% url 'pacientes_list' %}" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+                        <span class="flex h-10 w-10 items-center justify-center text-primary-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
                             </svg>
-                            <p class="font-medium text-gray-900">Concurrentes</p>
-                        </a>
-                        <a href="{% url 'turnos_list' %}" class="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors text-center">
-                            <svg class="w-10 h-10 mx-auto text-accent-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        </span>
+                        <p class="text-sm font-medium text-gray-700">Concurrentes</p>
+                    </a>
+                    <a href="{% url 'turnos_list' %}" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+                        <span class="flex h-10 w-10 items-center justify-center text-primary-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <p class="font-medium text-gray-900">Turnos</p>
-                        </a>
-                        <a href="{% url 'planes_list' %}" class="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors text-center">
-                            <svg class="w-10 h-10 mx-auto text-green-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </span>
+                        <p class="text-sm font-medium text-gray-700">Turnos</p>
+                    </a>
+                    <a href="{% url 'planes_list' %}" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+                        <span class="flex h-10 w-10 items-center justify-center text-primary-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
-                            <p class="font-medium text-gray-900">Planes</p>
-                        </a>
-                        {% if user.is_superuser or user.rol == 'admin' %}
-                        <a href="{% url 'usuarios_list' %}" class="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors text-center">
-                            <svg class="w-10 h-10 mx-auto text-primary-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        </span>
+                        <p class="text-sm font-medium text-gray-700">Planes</p>
+                    </a>
+                    {% if user.is_superuser or user.rol == 'admin' %}
+                    <a href="{% url 'usuarios_list' %}" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+                        <span class="flex h-10 w-10 items-center justify-center text-primary-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                             </svg>
-                            <p class="font-medium text-gray-900">Usuarios</p>
-                        </a>
-                        <a href="{% url 'empleados_list' %}" class="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors text-center">
-                            <svg class="w-10 h-10 mx-auto text-gray-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        </span>
+                        <p class="text-sm font-medium text-gray-700">Usuarios</p>
+                    </a>
+                    <a href="{% url 'empleados_list' %}" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+                        <span class="flex h-10 w-10 items-center justify-center text-primary-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                             </svg>
-                            <p class="font-medium text-gray-900">Empleados</p>
-                        </a>
-                        {% endif %}
-                    </div>
+                        </span>
+                        <p class="text-sm font-medium text-gray-700">Empleados</p>
+                    </a>
+                    {% endif %}
                 </div>
             </div>
 
@@ -168,46 +233,78 @@
         <!-- BLOQUE PROFESIONALES (NO-ADMIN)            -->
         <!-- ========================================== -->
         {% else %}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-                <!-- Mis Turnos -->
-                <a href="{% url 'turnos_list' %}" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200">
-                    <div class="flex items-center justify-between mb-2">
-                        <p class="text-sm text-gray-500">Mis Turnos</p>
-                        <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
-                            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
+            <section>
+                <div class="mb-4">
+                    <h2 class="text-lg font-semibold text-gray-900">Mi resumen</h2>
+                </div>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    <!-- Mis Turnos -->
+                    <a href="{% url 'turnos_list' %}" class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg">
+                        <span class="absolute inset-x-0 top-0 h-1 bg-primary-500 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></span>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Mis Turnos</p>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-primary-600">{{ mis_turnos|default:"—" }}</p>
+                            </div>
+                            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
                         </div>
-                    </div>
-                    <p class="text-3xl font-bold text-primary-600">{{ mis_turnos|default:"—" }}</p>
-                </a>
+                        <p class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-primary-600">
+                            Ver detalle
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </p>
+                    </a>
 
-                <!-- Mis Pacientes -->
-                <a href="{% url 'pacientes_list' %}" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-accent-300 transition-all duration-200">
-                    <div class="flex items-center justify-between mb-2">
-                        <p class="text-sm text-gray-500">Mis Pacientes</p>
-                        <div class="w-10 h-10 bg-accent-100 rounded-lg flex items-center justify-center">
-                            <svg class="w-5 h-5 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
-                            </svg>
+                    <!-- Mis Pacientes -->
+                    <a href="{% url 'pacientes_list' %}" class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent-200 hover:shadow-lg">
+                        <span class="absolute inset-x-0 top-0 h-1 bg-accent-500 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></span>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Mis Pacientes</p>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-accent-600">{{ mis_pacientes|default:"—" }}</p>
+                            </div>
+                            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                </svg>
+                            </span>
                         </div>
-                    </div>
-                    <p class="text-3xl font-bold text-accent-600">{{ mis_pacientes|default:"—" }}</p>
-                </a>
+                        <p class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-accent-600">
+                            Ver detalle
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </p>
+                    </a>
 
-                <!-- Mis Tratamientos -->
-                <a href="{% url 'planes_list' %}" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-green-300 transition-all duration-200">
-                    <div class="flex items-center justify-between mb-2">
-                        <p class="text-sm text-gray-500">Mis Tratamientos</p>
-                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
+                    <!-- Mis Tratamientos -->
+                    <a href="{% url 'planes_list' %}" class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-green-200 hover:shadow-lg">
+                        <span class="absolute inset-x-0 top-0 h-1 bg-green-500 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></span>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Mis Tratamientos</p>
+                                <p class="mt-3 text-4xl font-semibold tracking-tight text-green-600">{{ mis_tratamientos|default:"—" }}</p>
+                            </div>
+                            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </span>
                         </div>
-                    </div>
-                    <p class="text-3xl font-bold text-green-600">{{ mis_tratamientos|default:"—" }}</p>
-                </a>
-            </div>
+                        <p class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-green-600">
+                            Ver detalle
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </p>
+                    </a>
+                </div>
+            </section>
         {% endif %}
     {% endif %}
 </div>
