@@ -15,6 +15,9 @@ from django.core.exceptions import PermissionDenied
 from datetime import datetime, timedelta
 import logging
 
+from django_ratelimit.decorators import ratelimit
+from django_ratelimit.exceptions import Ratelimited
+
 from usuarios.models import Usuario
 from usuarios.forms import UsuarioAdminForm
 from core.forms import TurnoForm
@@ -178,11 +181,10 @@ class CustomLoginView(LoginView):
 
 class CustomLogoutView(LogoutView):
     next_page = reverse_lazy('home')
+    http_method_names = ['post']
 
 
-# ============================================================
 # DETALLE DE PACIENTE E IMPRESIÓN DE LEGAJO
-# ============================================================
 
 class PacienteDetailView(LoginRequiredMixin, DetailView):
     model = Paciente
@@ -463,7 +465,6 @@ class PacienteLegajoPrintView(LoginRequiredMixin, DetailView):
         return context
 
 
-# Vistas de listado (solo lectura, con permisos)
 class PacientesListView(LoginRequiredMixin, TemplateView):
     template_name = 'pacientes/list.html'
     login_url = 'login'
@@ -816,6 +817,7 @@ class TurnosListView(LoginRequiredMixin, TemplateView):
         return self.get(request, *args, **kwargs)
 
 
+@ratelimit(key='ip', rate='10/m', block=True)
 def turnos_disponibilidad(request):
     """
     Endpoint para verificar disponibilidad de horarios para un profesional en una fecha.
@@ -977,9 +979,7 @@ class FacturacionListView(LoginRequiredMixin, TemplateView):
         return context
 
 
-# ============================================================
 # DETALLE DE FACTURA E IMPRESIÓN
-# ============================================================
 
 class FacturaDetailView(LoginRequiredMixin, DetailView):
     model = None  # Se define en get_queryset
@@ -1081,9 +1081,7 @@ class DocumentosListView(LoginRequiredMixin, TemplateView):
         return context
 
 
-# ============================================================
 # EMPLEADOS CRUD (HTML)
-# ============================================================
 
 class EmpleadoCreateView(SoloAdminMixin, LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = None
@@ -1145,9 +1143,7 @@ class EmpleadoDeleteView(SoloAdminMixin, LoginRequiredMixin, PermissionRequiredM
         return super().delete(request, *args, **kwargs)
 
 
-# ============================================================
 # DOCUMENTOS CRUD (HTML)
-# ============================================================
 
 class DocumentoCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = None
@@ -1212,9 +1208,7 @@ class DocumentoDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteVie
         return redirect(self.success_url)
 
 
-# ============================================================
 # SALAS CRUD (HTML)
-# ============================================================
 
 class SalasListView(LoginRequiredMixin, ListView):
     model = Sala
@@ -1361,9 +1355,7 @@ class SalaDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-# ============================================================
 # ÁREAS INTERDISCIPLINARIAS CRUD (HTML)
-# ============================================================
 
 class AreasListView(LoginRequiredMixin, ListView):
     model = AreaInterdisciplinaria
@@ -1489,9 +1481,7 @@ class AreaDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-# ============================================================
 # DIAGNÓSTICOS POR ÁREA CRUD (HTML)
-# ============================================================
 
 class DiagnosticosListView(LoginRequiredMixin, ListView):
     model = Paciente
@@ -1610,9 +1600,7 @@ class DiagnosticoDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteV
         return redirect(self.success_url)
 
 
-# ============================================================
 # SEGUIMIENTOS TRIMESTRALES CRUD (HTML)
-# ============================================================
 
 class SeguimientosListView(LoginRequiredMixin, ListView):
     model = SeguimientoTrimestral
@@ -1730,9 +1718,7 @@ class SeguimientoDeleteView(LoginRequiredMixin, DeleteView):
         return redirect(self.success_url)
 
 
-# ============================================================
 # PROVEEDORES CRUD (HTML)
-# ============================================================
 
 class ProveedoresListView(SoloAdminMixin, LoginRequiredMixin, ListView):
     model = Proveedor
@@ -1808,9 +1794,7 @@ class ProveedorDeleteView(SoloAdminMixin, LoginRequiredMixin, PermissionRequired
         return redirect(self.success_url)
 
 
-# ============================================================
 # TIPOS DE GASTO CRUD (HTML)
-# ============================================================
 
 class TiposGastoListView(SoloAdminMixin, LoginRequiredMixin, ListView):
     model = TipoGasto
@@ -1886,9 +1870,7 @@ class TipoGastoDeleteView(SoloAdminMixin, LoginRequiredMixin, PermissionRequired
         return redirect(self.success_url)
 
 
-# ============================================================
 # COMPRAS CRUD (HTML)
-# ============================================================
 
 class ComprasListView(SoloAdminMixin, LoginRequiredMixin, ListView):
     model = Compra
@@ -1964,9 +1946,7 @@ class CompraDeleteView(SoloAdminMixin, LoginRequiredMixin, PermissionRequiredMix
         return redirect(self.success_url)
 
 
-# ============================================================
 # GASTOS CRUD (HTML)
-# ============================================================
 
 class GastosListView(SoloAdminMixin, LoginRequiredMixin, ListView):
     model = Gasto
@@ -2042,9 +2022,7 @@ class GastoDeleteView(SoloAdminMixin, LoginRequiredMixin, PermissionRequiredMixi
         return redirect(self.success_url)
 
 
-# ============================================================
 # PLANES DE TRATAMIENTO CRUD (HTML)
-# ============================================================
 
 class PlanesListView(LoginRequiredMixin, ListView):
     model = PlanTratamiento
@@ -2152,9 +2130,7 @@ class PlanDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
         return redirect(self.success_url)
 
 
-# ============================================================
 # OBJETIVOS DE TRATAMIENTO CRUD (HTML)
-# ============================================================
 
 class ObjetivosListView(LoginRequiredMixin, ListView):
     model = ObjetivoTratamiento
@@ -2230,9 +2206,7 @@ class ObjetivoDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView
         return redirect(self.success_url)
 
 
-# ============================================================
 # ACTIVIDADES DE PLAN CRUD (HTML)
-# ============================================================
 
 class ActividadesListView(LoginRequiredMixin, ListView):
     model = ActividadPlan
@@ -2308,9 +2282,7 @@ class ActividadDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteVie
         return redirect(self.success_url)
 
 
-# ============================================================
 # HISTORIALES MÉDICOS CRUD (HTML)
-# ============================================================
 
 class HistorialesListView(LoginRequiredMixin, ListView):
     model = HistorialMedico
@@ -2386,9 +2358,7 @@ class HistorialDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteVie
         return redirect(self.success_url)
 
 
-# ============================================================
 # EVOLUCIONES SEMANALES CRUD (HTML)
-# ============================================================
 
 class EvolucionesListView(LoginRequiredMixin, ListView):
     model = EvolucionSemanal
@@ -2464,9 +2434,7 @@ class EvolucionDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteVie
         return redirect(self.success_url)
 
 
-# ============================================================
 # REGISTROS DE ACTIVIDAD CRUD (HTML)
-# ============================================================
 
 class RegistrosListView(LoginRequiredMixin, ListView):
     model = RegistroActividad
@@ -2542,9 +2510,7 @@ class RegistroDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView
         return redirect(self.success_url)
 
 
-# ============================================================
 # NOTAS IMPORTANTES CRUD (HTML)
-# ============================================================
 
 class NotasListView(LoginRequiredMixin, ListView):
     model = NotaImportante
@@ -2620,9 +2586,7 @@ class NotaDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
         return redirect(self.success_url)
 
 
-# ============================================================
 # USUARIOS CRUD (HTML) - Solo Admin
-# ============================================================
 
 class UsuariosListView(SoloAdminMixin, LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Usuario
