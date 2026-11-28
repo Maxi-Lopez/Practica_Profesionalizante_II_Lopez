@@ -81,7 +81,6 @@ class FacturaVenta(models.Model):
         return self.total
 
     def save(self, *args, **kwargs):
-        # Recalcular total antes de guardar si hay detalles
         if self.pk and self.detalles.exists():
             self.calcular_total()
         super().save(*args, **kwargs)

@@ -20,10 +20,8 @@ from documentos.routers import router as documentos_router
 urlpatterns = [
     path("admin/", admin.site.urls),
 
-    # Interfaz web (plantillas HTML)
     path("", include("core.urls")),
 
-    # Restablecimiento de contraseña (vistas integradas de Django)
     path('password-reset/', auth_views.PasswordResetView.as_view(
         template_name='registration/password_reset_form.html',
         email_template_name='registration/password_reset_email.html',
@@ -40,7 +38,6 @@ urlpatterns = [
         template_name='registration/password_reset_complete.html',
     ), name='password_reset_complete'),
 
-    # API REST
     path("api/", include("usuarios.urls")),
     path("api/personas/", include(personas_router.urls)),
     path("api/pacientes/", include(pacientes_router.urls)),
@@ -53,7 +50,6 @@ urlpatterns = [
     path("api/compras/", include(compras_router.urls)),
     path("api/documentos/", include(documentos_router.urls)),
 
-    # Documentación API (Swagger/OpenAPI)
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/schema/swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
 
