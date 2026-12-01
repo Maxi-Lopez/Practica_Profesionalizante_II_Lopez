@@ -27,6 +27,7 @@ dependencies = [
     "django-csp>=4.0",
     "bleach>=6.4.0",
     "argon2-cffi>=25.1.0",
+    "cffi>=1.17.0",	
 ]
 
 [project.scripts]
