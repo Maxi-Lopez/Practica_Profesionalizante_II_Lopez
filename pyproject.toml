@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "django>=6.1.1",
     "django-cors-headers>=4.9.0",
-    "djangorestframework>=3.18.1",
+    "djangorestframework>=3.18.2",
     "djangorestframework-simplejwt>=5.5.1",
     "psycopg[binary]>=3.3.6",
     "python-dotenv>=1.2.3",
@@ -22,8 +22,11 @@ dependencies = [
     "dj-database-url>=2.3.0",
     "whitenoise>=6.6.0",
     "gunicorn>=22.0",
-    "faker>=40.0.0",
-    "model-bakery>=1.24.2",
+    "django-axes>=9.1.0",
+    "django-ratelimit>=4.1.0",
+    "django-csp>=4.0",
+    "bleach>=6.4.0",
+    "argon2-cffi>=25.1.0",
 ]
 
 [project.scripts]
@@ -38,9 +41,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pip-audit>=2.10.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "pytest-django>=4.14.0",
+    "faker>=40.0.0",
+    "model-bakery>=1.24.2",
 ]
 
 [tool.pytest.ini_options]

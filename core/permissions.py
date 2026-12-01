@@ -109,10 +109,8 @@ class PuedeVerDiagnosticoArea(permissions.BasePermission):
             return False
         if request.user.is_superuser:
             return True
-        # Admin y Orientador tienen acceso total
         if request.user.rol in ['admin', 'orientador']:
             return True
-        # Profesional tiene acceso (el filtrado se hace en get_queryset)
         if request.user.rol == 'profesional':
             return True
         return False
@@ -122,10 +120,8 @@ class PuedeVerDiagnosticoArea(permissions.BasePermission):
             return False
         if request.user.is_superuser:
             return True
-        # Admin y Orientador ven todo
         if request.user.rol in ['admin', 'orientador']:
             return True
-        # Profesional solo ve los de su área
         if request.user.rol == 'profesional':
             return obj.area == request.user.area
         return False
@@ -144,10 +140,8 @@ class PuedeVerSeguimientoTrimestral(permissions.BasePermission):
             return False
         if request.user.is_superuser:
             return True
-        # Admin y Orientador tienen acceso total
         if request.user.rol in ['admin', 'orientador']:
             return True
-        # Profesional tiene acceso (el filtrado se hace en get_queryset)
         if request.user.rol == 'profesional':
             return True
         return False
@@ -157,10 +151,8 @@ class PuedeVerSeguimientoTrimestral(permissions.BasePermission):
             return False
         if request.user.is_superuser:
             return True
-        # Admin y Orientador ven todo
         if request.user.rol in ['admin', 'orientador']:
             return True
-        # Profesional solo ve los de su área
         if request.user.rol == 'profesional':
             return obj.area == request.user.area
         return False

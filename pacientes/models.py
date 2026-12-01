@@ -95,7 +95,6 @@ class Paciente(models.Model):
         help_text="Número de legajo del concurrente",
     )
 
-    # Datos del legajo / concurrente
     numero_cud = models.CharField(
         max_length=100,
         blank=True,
@@ -106,13 +105,11 @@ class Paciente(models.Model):
         blank=True,
     )
 
-    # Aviso 1 mes antes del vencimiento del CUD
     aviso_vencimiento_cud = models.BooleanField(
         default=False,
         help_text="Indica si ya se notificó el vencimiento próximo del CUD (1 mes antes)",
     )
 
-    # Figura de apoyo (curador, tutor, etc.)
     figura_apoyo_nombre = models.CharField(
         max_length=200,
         blank=True,
@@ -124,7 +121,6 @@ class Paciente(models.Model):
         help_text="Teléfono de contacto de la figura de apoyo",
     )
 
-    # Pases de transporte con vencimiento
     pases_transporte_vencimiento = models.DateField(
         null=True,
         blank=True,
@@ -154,7 +150,6 @@ class Paciente(models.Model):
         blank=True,
     )
 
-    # Sala asignada
     sala = models.ForeignKey(
         Sala,
         on_delete=models.PROTECT,
@@ -163,7 +158,6 @@ class Paciente(models.Model):
         blank=True,
     )
 
-    # Estado de admisión
     class EstadoAdmision(models.TextChoices):
         EN_LISTA_ESPERA = "en_lista_espera", "En lista de espera"
         FICHA_ADMISION = "ficha_admision", "Ficha de admisión cargada"
@@ -253,7 +247,6 @@ class SeguimientoTrimestral(models.Model):
         null=True,
         blank=True,
     )
-    # Para distinguir seguimientos trimestrales de intervenciones mensuales
     es_intervencion_mensual = models.BooleanField(
         default=False,
         help_text="Marcar si es una intervención mensual (algunas áreas lo requieren)",

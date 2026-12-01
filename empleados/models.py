@@ -80,7 +80,6 @@ class Empleado(models.Model):
                 "fecha_baja": "La fecha de baja no puede ser anterior a la fecha de ingreso."
             })
 
-        # Validar matrícula única (excluyendo la instancia actual en edición)
         if self.matricula:
             qs = Empleado.objects.filter(matricula=self.matricula)
             if self.pk:
