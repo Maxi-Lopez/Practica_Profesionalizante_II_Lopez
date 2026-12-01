@@ -6,32 +6,32 @@
 <div class="max-w-7xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Documentos</h1>
-            <p class="text-gray-600 mt-1">Gestión documental de concurrentes y empleados</p>
+            <h1 class="text-2xl font-semibold text-gray-900 tracking-tight">Documentos</h1>
+            <p class="text-gray-600 mt-1 leading-relaxed">Gestión documental de concurrentes y empleados</p>
         </div>
         {% if perms.documentos.add_documento %}
-        <a href="{% url 'documento_create' %}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors flex items-center justify-center">
+        <a href="{% url 'documento_create' %}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 flex items-center justify-center">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
             </svg>
             Subir Documento
         </a>
         {% endif %}
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-4 mb-6">
         <form method="get" class="flex flex-col sm:flex-row gap-4">
             <div class="flex-1">
                 <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Buscar por persona, nombre, tipo..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors">
             </div>
-            <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors whitespace-nowrap">Buscar</button>
+            <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 whitespace-nowrap">Buscar</button>
             {% if request.GET.search %}
-                <a href="{% url 'documentos_list' %}" class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">Limpiar</a>
+                <a href="{% url 'documentos_list' %}" class="px-4 py-2 border border-slate-300 rounded-lg font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 whitespace-nowrap">Limpiar</a>
             {% endif %}
         </form>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
         {% if documentos %}
             <div class="overflow-x-auto">
                 <table class="w-full">
@@ -54,29 +54,29 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ documento.get_tipo_display }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ documento.nombre }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ documento.fecha_documento|date:"d/m/Y"|default:"—" }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm {% if documento.fecha_vencimiento and documento.fecha_vencimiento < hoy %}text-red-600 font-medium{% else %}text-gray-700{% endif %}">{{ documento.fecha_vencimiento|date:"d/m/Y"|default:"—" }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm {% if documento.fecha_vencimiento and documento.fecha_vencimiento < hoy %}text-rose-600 font-medium{% else %}text-gray-700{% endif %}">{{ documento.fecha_vencimiento|date:"d/m/Y"|default:"—" }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                                     {% if documento.archivo %}
-                                        <a href="{{ documento.archivo.url }}" target="_blank" onclick="event.stopPropagation()" class="text-primary-600 hover:text-primary-900 underline">Descargar</a>
+                                        <a href="{{ documento.archivo.url }}" target="_blank" onclick="event.stopPropagation()" class="text-primary-600 hover:text-primary-900 underline focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded">Descargar</a>
                                     {% else %}
                                         —
                                     {% endif %}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     {% if documento.activo %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Activo</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">Activo</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Inactivo</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 ring-1 ring-slate-600/20">Inactivo</span>
                                     {% endif %}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                     {% if perms.documentos.change_documento %}
-                                    <a href="{% url 'documento_update' documento.pk %}" onclick="event.stopPropagation()" class="text-primary-600 hover:text-primary-900 mr-3">Editar</a>
+                                    <a href="{% url 'documento_update' documento.pk %}" onclick="event.stopPropagation()" class="text-primary-600 hover:text-primary-900 mr-3 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded">Editar</a>
                                     {% endif %}
                                     {% if perms.documentos.delete_documento %}
                                     <form action="{% url 'documento_delete' documento.pk %}" method="post" class="inline" onsubmit="event.stopPropagation(); return confirm('¿Está seguro de que desea dar de baja a este documento?');">
                                         {% csrf_token %}
-                                        <button type="submit" class="text-red-600 hover:text-red-900">Eliminar</button>
+                                        <button type="submit" class="text-rose-600 hover:text-rose-900 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 rounded">Eliminar</button>
                                     </form>
                                     {% endif %}
                                 </td>
@@ -87,17 +87,17 @@
             </div>
         {% else %}
             <div class="p-12 text-center">
-                <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-16 h-16 mx-auto text-slate-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                <h3 class="text-lg font-medium text-gray-900 mb-1">No hay documentos subidos</h3>
+                <h3 class="text-lg font-semibold text-gray-700 mb-1">No hay documentos subidos</h3>
                 <p class="text-gray-500 mb-4">Comienza subiendo tu primer documento.</p>
                 {% if perms.documentos.add_documento %}
-                <a href="{% url 'documento_create' %}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors inline-flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                <a href="{% url 'documento_create' %}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
                     </svg>
-                    Subir el primero
+                    <span>Subir el primero</span>
                 </a>
                 {% endif %}
             </div>

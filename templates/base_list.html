@@ -6,14 +6,14 @@
 <div class="max-w-7xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">{{ title }}</h1>
-            <p class="text-gray-600 mt-1">{{ subtitle }}</p>
+            <h1 class="text-2xl font-semibold text-gray-900 tracking-tight">{{ title }}</h1>
+            <p class="text-gray-600 mt-1 leading-relaxed">{{ subtitle }}</p>
         </div>
         <div class="flex gap-2">
             {% if create_url %}
-                <a href="{{ create_url }}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors flex items-center">
+                <a href="{{ create_url }}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 flex items-center">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
                     </svg>
                     Nuevo
                 </a>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Search and Filters -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-4 mb-6">
         <form method="get" class="flex flex-col sm:flex-row gap-4">
             <div class="flex-1">
                 <label for="search" class="sr-only">Buscar</label>
@@ -40,15 +40,15 @@
                     </div>
                 {% endfor %}
             {% endif %}
-            <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors whitespace-nowrap">Filtrar</button>
+            <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 whitespace-nowrap">Filtrar</button>
             {% if request.GET.search or request.GET %}
-                <a href="{{ request.path }}" class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">Limpiar</a>
+                <a href="{{ request.path }}" class="px-4 py-2 border border-slate-300 rounded-lg font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 whitespace-nowrap">Limpiar</a>
             {% endif %}
         </form>
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
         {% if object_list %}
             <div class="overflow-x-auto">
                 <table class="w-full">
@@ -67,9 +67,9 @@
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         {% with value=object|get_field:field %}
                                             {% if value|stringformat:"s"|lower == "true" %}
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Sí</span>
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">Sí</span>
                                             {% elif value|stringformat:"s"|lower == "false" %}
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">No</span>
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 ring-1 ring-rose-600/20">No</span>
                                             {% else %}
                                                 {{ value|default:"—" }}
                                             {% endif %}
@@ -78,10 +78,10 @@
                                 {% endfor %}
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                     {% if detail_url_pattern %}
-                                        <a href="{% url detail_url_pattern object.id %}" class="text-primary-600 hover:text-primary-900 mr-3">Ver</a>
+                                        <a href="{% url detail_url_pattern object.id %}" class="text-primary-600 hover:text-primary-900 mr-3 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded">Ver</a>
                                     {% endif %}
                                     {% if edit_url_pattern %}
-                                        <a href="{% url edit_url_pattern object.id %}" class="text-gray-600 hover:text-gray-900 mr-3">Editar</a>
+                                        <a href="{% url edit_url_pattern object.id %}" class="text-gray-600 hover:text-gray-900 mr-3 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 rounded">Editar</a>
                                     {% endif %}
                                 </td>
                             </tr>
@@ -99,8 +99,8 @@
                         </div>
                         <div class="flex gap-2">
                             {% if page_obj.has_previous %}
-                                <a href="?page=1{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Primera</a>
-                                <a href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Anterior</a>
+                                <a href="?page=1{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">Primera</a>
+                                <a href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">Anterior</a>
                             {% endif %}
                             
                             <span class="px-3 py-1 text-sm text-gray-700">
@@ -108,8 +108,8 @@
                             </span>
                             
                             {% if page_obj.has_next %}
-                                <a href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Siguiente</a>
-                                <a href="?page={{ paginator.num_pages }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Última</a>
+                                <a href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">Siguiente</a>
+                                <a href="?page={{ paginator.num_pages }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-1 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">Última</a>
                             {% endif %}
                         </div>
                     </nav>
@@ -117,17 +117,17 @@
             {% endif %}
         {% else %}
             <div class="p-12 text-center">
-                <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-16 h-16 mx-auto text-slate-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                <h3 class="text-lg font-medium text-gray-900 mb-1">No hay {{ title|lower }} registrados</h3>
+                <h3 class="text-lg font-semibold text-gray-700 mb-1">No hay {{ title|lower }} registrados</h3>
                 <p class="text-gray-500 mb-4">{{ empty_message }}</p>
                 {% if create_url %}
-                    <a href="{{ create_url }}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors inline-flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    <a href="{{ create_url }}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
                         </svg>
-                        Crear el primero
+                        <span>Crear el primero</span>
                     </a>
                 {% endif %}
             </div>
