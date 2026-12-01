@@ -24,6 +24,7 @@ dependencies = [
     "gunicorn>=22.0",
     "faker>=40.0.0",
     "model-bakery>=1.24.2",
+    "cffi>=1.17.1",
 ]
 
 [project.scripts]
