@@ -5,20 +5,20 @@
 
 {% block content %}
 <div class="max-w-md mx-auto mt-10 mb-10">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-8">
         <div class="text-center mb-8">
             <div class="flex justify-center mb-6">
                 <img src="{% static 'img/logo_home.jpg' %}" alt="Centro de Día Proyectar" class="h-24 w-auto">
             </div>
-            <h1 class="text-2xl font-bold text-gray-900">Iniciar Sesión</h1>
-            <p class="text-gray-600 mt-2">Accede a tu cuenta para continuar</p>
+            <h1 class="text-2xl font-semibold text-gray-900 tracking-tight">Iniciar Sesión</h1>
+            <p class="text-gray-600 mt-2 leading-relaxed">Accede a tu cuenta para continuar</p>
         </div>
 
         <form method="post" class="space-y-6">
             {% csrf_token %}
             
             {% if form.non_field_errors %}
-                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-lg ring-1 ring-rose-600/20">
                     {% for error in form.non_field_errors %}
                         <p>{{ error }}</p>
                     {% endfor %}
@@ -31,7 +31,7 @@
                 </label>
                 {{ form.username }}
                 {% if form.username.errors %}
-                    <p class="mt-1 text-sm text-red-600">{{ form.username.errors.0 }}</p>
+                    <p class="mt-1 text-sm text-rose-600">{{ form.username.errors.0 }}</p>
                 {% endif %}
             </div>
 
@@ -41,20 +41,20 @@
                 </label>
                 {{ form.password }}
                 {% if form.password.errors %}
-                    <p class="mt-1 text-sm text-red-600">{{ form.password.errors.0 }}</p>
+                    <p class="mt-1 text-sm text-rose-600">{{ form.password.errors.0 }}</p>
                 {% endif %}
             </div>
 
             <div class="flex items-center justify-between">
                 <label class="flex items-center">
                     <input type="checkbox" name="remember" id="id_remember" 
-                           class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
+                           class="w-4 h-4 text-primary-600 border-slate-300 rounded focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">
                     <span class="ml-2 text-sm text-gray-600">Recordarme</span>
                 </label>
-                <a href="{% url 'password_reset' %}" class="text-sm text-primary-600 hover:text-primary-700">¿Olvidaste tu contraseña?</a>
+                <a href="{% url 'password_reset' %}" class="text-sm text-primary-600 hover:text-primary-700 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded">¿Olvidaste tu contraseña?</a>
             </div>
 
-            <button type="submit" class="w-full bg-primary-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors">
+            <button type="submit" class="w-full bg-primary-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 transition-colors">
                 Iniciar Sesión
             </button>
             
